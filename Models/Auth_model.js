@@ -1,5 +1,7 @@
 import mongoose, {Schema} from "mongoose";
 
+//user schema model for authentication
+
 const UserSchema = new Schema({
 
     avatar: {
@@ -69,10 +71,21 @@ const UserSchema = new Schema({
     timestamps: true,
 })
 
-UserSchema.pre("save", async function(){
 
-    if(!this.isModified("password")) return;
+// pre save hook 
+// this hook is about prevent 
+
+UserSchema.pre("save", async function() {
+
+    if(!this.isModified("password")) return; // prevents re-hashing when other fields change
     this.password = await bcrypt.hash(this.password, 10);
-
+    
 })
+
+
+// compare plain text password with stored salted password
+
+UserSchema.methods.isPasswordCorrect = async function(password) {
+    return await bcrypt.compare(password, this.password);
+}
 
