@@ -1,4 +1,9 @@
+packages:
+  - 'client'
+  - 'backend'
+
 ignoredBuiltDependencies:
   - bcrypt
+
 onlyBuiltDependencies:
   - bcrypt
